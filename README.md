@@ -85,9 +85,9 @@ The SQL schema and sample data are available in:
 Configure the following environment variables before running the backend:
 
 ```properties
-SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/your_database
-SPRING_DATASOURCE_USERNAME=your_username
-SPRING_DATASOURCE_PASSWORD=your_password
+SPRING_DATASOURCE_URL=jdbc:jdbc:postgresql://dpg-dc651hou01pc73b8gn8g-a:5432/healthcare_db_f36e
+SPRING_DATASOURCE_USERNAME=healthcare_db_f36e_user
+SPRING_DATASOURCE_PASSWORD=fT6HSmSAHgV5n88F8WHUkBMgpiOswvG0
 ```
 
 Do not commit database passwords or other private credentials to GitHub.
