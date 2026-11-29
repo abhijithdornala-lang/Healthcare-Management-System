@@ -1,124 +1,151 @@
-#  Healthcare Management System
+# Healthcare Management System
 
-A full-stack Healthcare Management System designed to simplify hospital operations by managing patients, doctors, appointments, and doctor schedules through a centralized application.
+A web-based and desktop Healthcare Management System developed to simplify hospital operations, including patient management, doctor management, appointment booking, and doctor schedule management.
 
-##  About the Project
+## Features
 
-The Healthcare Management System is a college project focused on solving real-world healthcare administration problems. It provides a user-friendly interface for organizing essential hospital information and managing daily administrative activities efficiently.
+- Dashboard for an overview of hospital activities
+- Patient management
+- Doctor management
+- Appointment booking and management
+- Doctor schedule management
+- REST API integration
+- Desktop application using Electron
 
-The application combines a Java Spring Boot backend, a MySQL database, and a responsive web interface. It also includes an Electron-based desktop application structure.
+## Technology Stack
 
-##  Features
-
-* **Dashboard:** View an overview of hospital activities.
-* **Patient Management:** Add, view, update, and manage patient information.
-* **Doctor Management:** Maintain doctor details and availability.
-* **Appointment Management:** Schedule and manage patient appointments.
-* **Doctor Schedules:** Organize and manage doctors' schedules.
-* **Database Integration:** Store and manage application data using MySQL.
-* **REST API:** Connect the frontend with backend services.
-* **Desktop Application:** Electron integration for a Windows desktop experience.
-
-##  Technology Stack
-
-| Technology     | Purpose                                |
-| -------------- | -------------------------------------- |
-| Java           | Backend programming                    |
-| Spring Boot    | Backend framework and REST APIs        |
-| MySQL          | Relational database                    |
-| HTML5          | Web page structure                     |
-| CSS3           | Styling and responsive layouts         |
-| JavaScript     | Frontend interactions                  |
-| Maven          | Java project and dependency management |
-| Electron       | Desktop application framework          |
-| Git and GitHub | Version control and project hosting    |
+| Component | Technology |
+|---|---|
+| Backend | Java 17, Spring Boot |
+| Database | PostgreSQL |
+| Frontend | HTML, CSS, JavaScript |
+| Build Tool | Maven |
+| Desktop Application | Electron |
+| Deployment | Render |
+| Version Control | Git and GitHub |
 
 ## Project Architecture
 
-The application follows a layered architecture:
+The project follows a layered architecture:
 
-* **Frontend Layer:** Provides the user interface and handles user interactions.
-* **Controller Layer:** Receives HTTP requests and exposes REST endpoints.
-* **Service Layer:** Handles application logic and processing.
-* **Repository Layer:** Communicates with the database.
-* **Entity Layer:** Represents the application's database entities.
-* **Database Layer:** Stores patients, doctors, appointments, and schedules.
+- **Controller:** Handles HTTP requests and responses.
+- **Service:** Contains application business logic.
+- **Repository:** Communicates with the database.
+- **Entity:** Represents database tables.
+- **DTO:** Transfers data between application layers.
+- **Frontend:** Provides the user interface.
 
 ## Project Structure
 
 ```text
 Healthcare-Management-System/
+│
 ├── backend/
-│   ├── src/main/java/com/healthcare/
-│   │   ├── config/
-│   │   ├── controller/
-│   │   ├── dto/
-│   │   ├── entity/
-│   │   ├── exception/
-│   │   ├── repository/
-│   │   └── service/
-│   ├── src/main/resources/
-│   │   ├── static/
-│   │   └── application.properties
+│   ├── src/
+│   │   └── main/
+│   │       ├── java/
+│   │       └── resources/
 │   ├── pom.xml
-│   └── mvnw
+│   └── Dockerfile
+│
+├── frontend/
+│   ├── index.html
+│   ├── css/
+│   └── js/
+│
 ├── database/
 │   └── healthcare_management.sql
+│
 ├── desktop/
-│   ├── electron.js
-│   ├── package.json
-│   └── package-lock.json
-├── frontend/
-│   ├── css/
-│   ├── js/
-│   └── HTML pages
-├── .gitignore
+│   ├── main.js
+│   └── package.json
+│
 └── README.md
 ```
 
-##  Application Workflow
+## Database
 
-1. The user interacts with the application through the interface.
-2. The frontend sends requests to the Spring Boot backend.
-3. Controllers receive requests and pass them to the service layer.
-4. Services process the requested operations.
-5. Repositories communicate with the MySQL database.
-6. The backend returns responses to the frontend.
-7. The interface displays the updated information.
+The application uses PostgreSQL for storing and managing hospital-related data.
 
-##  Project Objectives
+Main database tables:
 
-* Simplify routine hospital administration.
-* Organize patient and doctor information.
-* Improve appointment and schedule management.
-* Demonstrate full-stack application development.
-* Apply database management and REST API concepts to a real-world problem.
-* Explore desktop application development using Electron.
+- Patients
+- Doctors
+- Doctor Schedules
+- Appointments
 
-##  Data Management
+The SQL schema and sample data are available in:
 
-The application uses MySQL for persistent data storage and Spring Boot for backend processing. Database credentials can be configured through environment variables rather than hard-coded into the source code.
+`database/healthcare_management.sql`
 
-**Note:** This project is intended for educational and demonstration purposes. It should not be used to store real patient information without appropriate security, privacy, and compliance measures.
+**Note:** The SQL script contains DROP TABLE statements. Use it only with a fresh or test database, never on a production database containing important data.
 
-##  Future Enhancements
+## Backend Configuration
 
-* Role-based access control for administrators and healthcare staff.
-* Improved authentication and authorization.
-* Enhanced input validation and error handling.
-* Automated testing and deployment.
-* Additional reporting features where appropriate.
+Configure the following environment variables before running the backend:
 
-Project Information
+```properties
+SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/your_database
+SPRING_DATASOURCE_USERNAME=your_username
+SPRING_DATASOURCE_PASSWORD=your_password
+```
 
-**Project Name:** Healthcare Management System
+Do not commit database passwords or other private credentials to GitHub.
 
-**Project Type:** Full-Stack Web and Desktop Application
+## How to Run the Project
 
-**Domain:** Healthcare Administration
+### 1. Clone the Repository
 
-**Purpose:** Academic project and real-world problem-solving demonstration
+```bash
+git clone https://github.com/abhijithdornala-lang/Healthcare-Management-System.git
+```
 
-##  License
+### 2. Run the Backend
 
-No license has been specified for this project. All rights are reserved by the project owner unless a license is added to the repository.
+```bash
+cd Healthcare-Management-System/backend
+mvn spring-boot:run
+```
+
+### 3. Run the Desktop Application
+
+Open another terminal:
+
+```bash
+cd Healthcare-Management-System/desktop
+npm install
+npm start
+```
+
+To build the Windows installer, use:
+
+```bash
+npm run dist
+```
+
+## Deployment
+
+The backend is deployed using Render.
+
+Backend URL:
+
+https://healthcare-backend-mwjq.onrender.com
+
+## Project Objective
+
+The main objective of this project is to develop a simple and user-friendly healthcare management application that helps organize patient information, doctor details, appointments, and doctor schedules.
+
+## Future Enhancements
+
+- Improved dashboard functionality
+- Additional validation and security
+- Enhanced user interface
+- More hospital management features
+
+## Project Information
+
+**Project Name:** Healthcare Management System  
+**Project Type:** College Mini Project  
+**Backend:** Spring Boot  
+**Database:** PostgreSQL  
+**Desktop Framework:** Electron
