@@ -1,3 +1,4 @@
+
 package com.healthcare.repository;
 
 import com.healthcare.entity.Appointment;
@@ -13,22 +14,37 @@ import java.util.List;
 public interface AppointmentRepository extends JpaRepository<Appointment, Long> {
 
     /**
-     * Find active (non-cancelled) appointments for doctor on specific date to validate conflicts.
+     * Find active (non-cancelled) appointments for a doctor on a specific date.
      */
     @Query("SELECT a FROM Appointment a WHERE a.doctor.id = :doctorId " +
            "AND a.appointmentDate = :date " +
            "AND a.status != 'Cancelled'")
-    List<Appointment> findActiveByDoctorAndDate(@Param("doctorId") Long doctorId, @Param("date") LocalDate date);
+    List<Appointment> findActiveByDoctorAndDate(
+            @Param("doctorId") Long doctorId,
+            @Param("date") LocalDate date
+    );
 
     /**
      * Filter appointments by optional criteria.
+     * Explicit PostgreSQL casts handle nullable parameters.
      */
-    @Query("SELECT a FROM Appointment a WHERE " +
-           "(:date IS NULL OR a.appointmentDate = :date) AND " +
-           "(:doctorId IS NULL OR a.doctor.id = :doctorId) AND " +
-           "(:patientId IS NULL OR a.patient.id = :patientId) AND " +
-           "(:status IS NULL OR LOWER(a.status) = LOWER(:status)) " +
-           "ORDER BY a.appointmentDate DESC, a.startTime ASC")
+    @Query(value = """
+        SELECT a.*
+        FROM appointments a
+        WHERE
+            (CAST(:date AS date) IS NULL
+                OR a.appointment_date = CAST(:date AS date))
+        AND
+            (CAST(:doctorId AS bigint) IS NULL
+                OR a.doctor_id = CAST(:doctorId AS bigint))
+        AND
+            (CAST(:patientId AS bigint) IS NULL
+                OR a.patient_id = CAST(:patientId AS bigint))
+        AND
+            (CAST(:status AS varchar) IS NULL
+                OR LOWER(a.status) = LOWER(CAST(:status AS varchar)))
+        ORDER BY a.appointment_date DESC, a.start_time ASC
+        """, nativeQuery = true)
     List<Appointment> filterAppointments(
             @Param("date") LocalDate date,
             @Param("doctorId") Long doctorId,
@@ -37,12 +53,12 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Long> 
     );
 
     /**
-     * Count appointments on a specific date (today's appointments).
+     * Count appointments on a specific date.
      */
     long countByAppointmentDate(LocalDate date);
 
     /**
-     * Count upcoming appointments (dates after specified date).
+     * Count upcoming appointments.
      */
     long countByAppointmentDateGreaterThan(LocalDate date);
 }
